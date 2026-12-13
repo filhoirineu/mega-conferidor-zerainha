@@ -40,6 +40,16 @@ ids.forEach((id, idx) => {
 
     atualizarConferencia();
   });
+
+  // Previne comportamentos padrão em mobile
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" || e.key === "Delete") {
+      return;
+    }
+    if (!/\d/.test(e.key) && !["Backspace", "Tab", "Delete", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+    }
+  });
 });
 
 // primeira renderização
@@ -57,6 +67,7 @@ function limpar() {
   });
   elMsg.textContent = "Digite as dezenas do resultado.";
   renderJogosIniciais();
+  document.getElementById("r1")?.focus();
 }
 
 function atualizarConferencia() {

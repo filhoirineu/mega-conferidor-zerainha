@@ -15,6 +15,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -23,6 +27,8 @@ body {
         radial-gradient(1000px 520px at 90% 20%, rgba(255, 215, 0, .12), transparent 60%),
         var(--bg);
     color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .container {
@@ -32,7 +38,7 @@ body {
 }
 
 .topbar {
-    margin: 10px 0 14px;
+    margin: 10px 0 16px;
 }
 
 .brand {
@@ -44,56 +50,62 @@ body {
 .brand-badge {
     display: inline-flex;
     width: fit-content;
-    padding: 6px 12px;
+    padding: 8px 14px;
     border-radius: 999px;
     background: rgba(0, 0, 0, .18);
     border: 1px solid var(--border);
     color: var(--accent);
     font-weight: 800;
     letter-spacing: .4px;
+    font-size: clamp(11px, 2vw, 13px);
 }
 
 h1 {
     margin: 0;
     color: var(--accent);
-    font-size: clamp(22px, 3.2vw, 34px);
-    line-height: 1.1;
+    font-size: clamp(24px, 5.5vw, 34px);
+    line-height: 1.2;
+    font-weight: 900;
 }
 
 p {
     margin: 0;
     color: var(--muted);
+    font-size: clamp(13px, 3.5vw, 15px);
+    line-height: 1.4;
 }
 
 .card {
     background: rgba(74, 74, 74, .96);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 16px;
-    margin: 12px 0;
+    padding: 20px;
+    margin: 14px 0;
     backdrop-filter: blur(8px);
 }
 
 .card h2 {
-    margin: 0 0 6px;
-    font-size: 18px;
+    margin: 0 0 8px;
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: 900;
 }
 
 .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
 }
 
 .hint {
     color: var(--accent);
     font-weight: 800;
-    font-size: 13px;
-    padding: 6px 10px;
+    font-size: clamp(11px, 2.5vw, 13px);
+    padding: 6px 12px;
     border-radius: 999px;
     background: rgba(255, 215, 0, .12);
     border: 1px solid rgba(255, 215, 0, .35);
+    white-space: nowrap;
 }
 
 .muted {
@@ -101,90 +113,140 @@ p {
 }
 
 .msg {
-    margin-top: 10px;
+    margin-top: 12px;
     font-weight: 700;
-    color: var(--muted);
+    color: var(--accent);
+    font-size: clamp(13px, 3.5vw, 14px);
+    padding: 12px;
+    background: rgba(255, 215, 0, .08);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
 }
 
 .actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 12px;
+    gap: 10px;
+    margin-top: 16px;
 }
 
 button {
     border: 0;
-    border-radius: 14px;
-    padding: 12px 16px;
+    border-radius: 12px;
+    padding: 14px 20px;
     font-weight: 900;
+    font-size: clamp(13px, 3vw, 14px);
     cursor: pointer;
+    touch-action: manipulation;
+    min-height: 44px;
+    transition: all 200ms ease;
 }
 
 button.secondary {
     background: transparent;
     color: var(--accent);
-    border: 1px solid var(--accent);
+    border: 2px solid var(--accent);
 }
 
-button.secondary:hover {
-    background: rgba(36, 183, 239, .12);
+button.secondary:hover,
+button.secondary:active {
+    background: rgba(255, 215, 0, .15);
+    transform: translateY(-2px);
 }
 
-/* ===== Inputs responsivos ===== */
+button.secondary:active {
+    transform: translateY(0);
+}
+
+/* ===== Grid de inputs responsivo ===== */
 .grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
     gap: 10px;
-    margin-top: 10px;
+    margin-top: 16px;
 }
 
 label {
-    font-size: 12px;
+    font-size: clamp(11px, 2.5vw, 12px);
     color: var(--muted);
     display: grid;
     gap: 6px;
+    font-weight: 600;
 }
 
 input {
     width: 100%;
-    padding: 12px;
+    padding: 14px 10px;
     border-radius: 12px;
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     background: #2f2f2f;
     color: var(--text);
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 18px;
+    font-weight: 900;
     outline: none;
     text-align: center;
+    min-height: 48px;
+    transition: all 200ms ease;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: #353535;
 }
 
-/* ===== Tabela ===== */
+input::placeholder {
+    opacity: 0.6;
+}
+
+/* Remove spinner em inputs numéricos */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* ===== Tabela responsiva ===== */
 .table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 12px;
-    border-radius: 14px;
+    margin-top: 16px;
+    border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border);
+    font-size: clamp(12px, 2.8vw, 14px);
 }
 
 .table th,
 .table td {
-    padding: 12px;
+    padding: 12px 8px;
     border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-weight: 600;
+}
+
+.table th:first-child,
+.table td:first-child {
     text-align: left;
-    font-size: 14px;
+    padding-left: 12px;
 }
 
 .table th {
     color: var(--accent);
     font-weight: 900;
-    background: rgba(0, 0, 0, .14);
+    background: rgba(0, 0, 0, .2);
+    position: sticky;
+    top: 0;
+}
+
+.table td:last-child {
+    padding-right: 12px;
 }
 
 /* ===== Badges ===== */
@@ -196,6 +258,7 @@ input:focus {
     background: rgba(0, 0, 0, .14);
     color: var(--text);
     font-weight: 900;
+    font-size: clamp(11px, 2.5vw, 12px);
 }
 
 .badge.accent {
@@ -208,61 +271,146 @@ input:focus {
     background: var(--accent);
     color: #003242;
     border-color: var(--accent);
+    font-weight: 900;
 }
 
-/* ===== Dezenas ===== */
+/* ===== Dezenas na tabela ===== */
 .num {
     display: inline-flex;
-    min-width: 38px;
+    min-width: 32px;
     justify-content: center;
-    padding: 6px 10px;
-    border-radius: 12px;
-    margin: 4px 6px 4px 0;
+    padding: 5px 8px;
+    border-radius: 8px;
+    margin: 3px 3px 3px 0;
     border: 1px solid var(--border);
     background: rgba(0, 0, 0, .22);
     font-weight: 900;
+    font-size: clamp(10px, 2.2vw, 12px);
 }
 
 .num.ok {
     background: var(--accent);
     color: #003242;
     border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(255, 215, 0, .3);
 }
 
 .footnote {
-    margin-top: 10px;
+    margin-top: 12px;
+    font-size: clamp(12px, 2.8vw, 13px);
 }
 
 .footer {
-    padding: 10px 2px;
+    padding: 16px 2px;
     text-align: center;
+    font-size: clamp(11px, 2.5vw, 12px);
+    margin-top: 20px;
 }
 
-/* ===== Mobile ===== */
-@media (max-width: 720px) {
+/* ===== Mobile-first responsivo ===== */
+@media (max-width: 480px) {
     .container {
         padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+        margin: 12px 0;
+        border-radius: 14px;
+    }
+
+    .card h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    label {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    input {
+        padding: 12px 8px;
+        min-height: 44px;
+        border-radius: 10px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .num {
+        min-width: 28px;
+        padding: 4px 6px;
+        margin: 2px 2px 2px 0;
+        font-size: 10px;
+    }
+
+    button {
+        padding: 12px 16px;
+        font-size: 13px;
+        min-height: 44px;
+    }
+
+    .card-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .hint {
+        width: 100%;
+        text-align: center;
+    }
+
+    .msg {
+        font-size: 12px;
+        padding: 10px;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 10px;
     }
 
     .card {
         padding: 14px;
     }
 
-    /* Inputs em 3 colunas no celular */
     .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
     }
 
-    /* Tabela com espaçamento menor */
-    .table th,
-    .table td {
-        padding: 10px;
-        font-size: 13px;
+    input {
+        font-size: 16px;
+        padding: 10px 6px;
     }
 
-    .num {
-        min-width: 34px;
-        padding: 6px 8px;
-        margin: 4px 5px 4px 0;
+    button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 }
